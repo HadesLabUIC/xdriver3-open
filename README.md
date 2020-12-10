@@ -45,5 +45,5 @@ Implemented and tested on Ubuntu 16.04 and 20.04 with python3.8. Should work on 
 * Make sure the webdrivers' versions are compatible with the corresponding browser's version
 * Run `./xutils/proxy/mitm/mitmdump` to create the `~/.mitmproxy` dir and add mitmproxy's certificate in the browsers' trust stores
 
-**NOTE**
-The python3 port has not been tested as thoroughly as the (python2.7 version)[https://gitlab.com/kostasdrk/xdriver-open/]. Pick what you prefer.
+**NOTE:**
+The python3 port has not been tested as thoroughly as the [python2.7 version](https://gitlab.com/kostasdrk/xdriver-open/). Pick what you prefer.
