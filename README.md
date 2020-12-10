@@ -37,10 +37,13 @@ This tool was implemented to ease and enhance interaction with websites, as well
 **Setup**
 -
 
-Implemented and tested on Ubuntu 16.04 and 20.04 with python2.7. Should work on other debian-based systems as well.
+Implemented and tested on Ubuntu 16.04 and 20.04 with python3.8. Should work on other debian-based systems as well.
 * Clone the repo and `cd` into it
-* `$ pip install -r requirements.txt`
+* `$ pip3 install -r requirements.txt`
 * `$ ./setup.sh`
 * Download the webdrivers you need and place them under `./browsers/config/webdrivers`
 * Make sure the webdrivers' versions are compatible with the corresponding browser's version
 * Run `./xutils/proxy/mitm/mitmdump` to create the `~/.mitmproxy` dir and add mitmproxy's certificate in the browsers' trust stores
+
+**NOTE**
+The python3 port has not been tested as thoroughly as the (python2.7 version)[https://gitlab.com/kostasdrk/xdriver-open/]. Pick what you prefer.
