@@ -4,10 +4,10 @@ import sys
 sys.path.extend([
     '/usr/lib/python3/dist-packages',
     '/usr/lib/python35.zip',
-    '/usr/lib/python3.5',
-    '/usr/lib/python3.5/plat-x86_64-linux-gnu',
-    '/usr/lib/python3.5/lib-dynload',
-    '/usr/local/lib/python3.5/dist-packages'])
+    '/usr/lib/python3.8',
+    '/usr/lib/python3.8/plat-x86_64-linux-gnu',
+    '/usr/lib/python3.8/lib-dynload',
+    '/usr/local/lib/python3.8/dist-packages'])
 
 # from torrequest import TorRequest
 from mitmproxy.script import concurrent
