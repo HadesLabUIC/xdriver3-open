@@ -43,10 +43,6 @@ class ProxyWrapper():
 			"url" : None, # Starting URL
 			"flow" : None # Results. Will be filled by the mitmdump subprocess
 		},
-		"evasion_mode" : { # JS injection in responses with bot detection evasion techniques
-			"enabled" : False,
-			"payload_file" : None
-		},
 		"spoofing_mode" : { # Spoof any header. If the header exists, it will be replaced with the spoofed one
 			"enabled" : False,
 			"headers" : {}, # Dictionary of the form: {"origin" : "abc.com", "user-agent" : "whatever"}. These will be spoofed for all requests
@@ -130,14 +126,6 @@ class ProxyWrapper():
 		self.dump_config()
 		return flow
 
-	def evasion_mode(self, payload_file = None, enabled = True):
-		self._proxy_config["evasion_mode"]["enabled"] = enabled
-		self._proxy_config["evasion_mode"]["payload_file"] = payload_file
-		self.dump_config()
-
-	''' TODO: Add "sticky" mode, where the registered headers will never be overwritten. Useful for evasion mode,
-		where the spoofed headers (e.g. UA, accept-language) should not interfere with CORS Origin spoofing or
-		custom user spoofing. '''
 	def spoof_headers(self, headers = {}, domain_headers = {}, reset = False, enabled = True):
 		self._proxy_config["spoofing_mode"]["enabled"] = True
 		if reset:

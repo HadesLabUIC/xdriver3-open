@@ -35,8 +35,6 @@ _strip_media = int(sys.argv[2])
 
 _forbidden_suffixes = r"\.(mp3|wav|wma|ogg|mkv|zip|tar|xz|rar|z|deb|bin|iso|csv|tsv|dat|txt|log|sql|xml|sql|mdb|apk|bat|bin|exe|jar|wsf|fnt|fon|otf|ttf|ai|bmp|gif|ico|jp(e)?g|png|ps|psd|svg|tif|tiff|cer|rss|key|odp|pps|ppt|pptx|c|class|cpp|cs|h|java|sh|swift|vb|odf|xlr|xls|xlsx|bak|cab|cfg|cpl|cur|dll|dmp|drv|icns|ini|lnk|msi|sys|tmp|3g2|3gp|avi|flv|h264|m4v|mov|mp4|mp(e)?g|rm|swf|vob|wmv|doc(x)?|odt|pdf|rtf|tex|txt|wks|wps|wpd)$"
 
-_evasion_payload = None
-
 _seen_urls = set()
 
 def fetch_config():
@@ -142,25 +140,3 @@ def response(flow):
 
 			dump_config(config)
 
-	''' ====== Kudos ======
-		* Injection code based on: https://intoli.com/blog/javascript-injection/
-		=================== '''
-	if config["evasion_mode"]["enabled"]: # Inject evasion JS code
-		global _evasion_payload
-		if _evasion_payload is None: # Load payload only on the first request
-			with open(config["evasion_mode"]["payload_file"], 'r') as fp:
-				_evasion_payload = fp.read() # Evasion JS code as string
-
-		# Won't be parsed by the browser if not text/html or not HTTP 200 OK
-		if "text/html" not in flow.response.headers.get("content-type", "") or flow.response.status_code != 200:
-			return
-
-		response_html = BeautifulSoup(flow.response.text, 'html.parser')
-		injection_point = response_html.head or response_html.body
-		if not injection_point: # Nowhere to inject our payload
-			return
-
-		script = response_html.new_tag('script', type = 'text/javascript')
-		script.string = _evasion_payload
-		injection_point.insert(0, script)
-		flow.response.text = str(response_html)

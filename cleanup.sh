@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Cleanup script for dirt browser profiles, proxy intercomm files and evasion payload files
+# Cleanup script for dirt browser profiles and proxy intercomm files
 
 rm -r ./browsers/config/chrome_profiles/*
 rm -r ./browsers/config/opera_profiles/*
