@@ -7,4 +7,3 @@ rm -r ./browsers/config/opera_profiles/*
 rm -r ./browsers/config/firefox_profiles/*-*
 
 rm ./xutils/proxy/intercomm/*
-rm ./evasion/payloads/*
