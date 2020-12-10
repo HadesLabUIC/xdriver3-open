@@ -51,10 +51,6 @@ class ProxyWrapper():
 			"enabled" : False,
 			"headers" : {}, # Dictionary of the form: {"origin" : "abc.com", "user-agent" : "whatever"}. These will be spoofed for all requests
 			"domain_headers" : [] # Domain-specific rules. Similar as the `force_cookies` mode rules. E.g. {"domain" : "abc.com", "headers" : {"x-header" : "blah"}"}
-		},
-		"rescan_mode" : { # EXPERIMENTAL -- Special proxy case, where it's setup **before** the browser as an endpoint for 3rd party web scanners and mirrors their behavior (reqs/resps) through the ReScan module
-			"enabled" : False,
-			"requests" : []
 		}
 	}
 
@@ -150,10 +146,6 @@ class ProxyWrapper():
 		else:
 			self._proxy_config["spoofing_mode"]["headers"].update(headers)
 			self._proxy_config["spoofing_mode"]["domain_headers"].extend(domain_headers)
-		self.dump_config()
-
-	def rescan_mode(self):
-		self._proxy_config["rescan_mode"]["enabled"] = True
 		self.dump_config()
 
 	def remove_config(self):
