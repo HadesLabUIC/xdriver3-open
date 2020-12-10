@@ -46,7 +46,7 @@ function install_chrome {
 }
 
 function install_firefox {
-	sudo apt-get install firefox
+	sudo apt-get install -y firefox
 	if [ $? -ne 0 ];
 	then
 		fail "Could not install Firefox"
@@ -72,7 +72,7 @@ function install_opera {
 	fi
 
 	sudo apt-get update # update to locate package
-	sudo apt install opera-stable
+	sudo apt install -y opera-stable
 	if [ $? -ne 0 ];
 	then
 		fail "Could not install Opera"
@@ -135,7 +135,7 @@ function check_browsers {
 }
 
 function download_mitm {
-	mitm_dir="./utils/proxy/mitm/"
+	mitm_dir="./xutils/proxy/mitm/"
 	wget -c https://snapshots.mitmproxy.org/2.0.2/mitmproxy-2.0.2-linux.tar.gz -P "$mitm_dir"
 	if [ $? -ne 0 ];
 	then
@@ -159,7 +159,7 @@ function download_mitm {
 }
 
 function check_mitm {
-	mitm_dir="./utils/proxy/mitm/"
+	mitm_dir="./xutils/proxy/mitm/"
 	if [ ! -f "$mitm_dir/mitmdump" ];
 	then
 		fail "mitmdump not found under $mitm_dir"
@@ -178,22 +178,11 @@ function check_mitm {
 	return 0
 }
 
-function check_root_ca {
-	certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n mitmproxyCA -i ~/.mitmproxy/mitmproxy-ca.pem
-
-	#extra_ca="/usr/share/ca-certificates/extra"
-	#if [ ! -d "$extra_ca" ];
-	#then
-	#	sudo mkdir "$extra_ca"
-	#fi
-
-	#mitm_root="$HOME/.mitmproxy/"
-	#if [ -d "$mitm_root" ];
-	#then
-	#	exit 1;
-	#fi
+function get_xvfb {
+	warn "Downloading xvfb"
+	sudo apt-get install -y xvfb
 }
 
 check_browsers
 check_mitm
-check_root_ca
+get_xvfb
