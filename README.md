@@ -11,6 +11,8 @@ If you use XDriver for your research please [cite](https://cookiehunter.ics.fort
 
 **Overview**
 -
+**NOTE:**
+The Python3 port has not been tested as thoroughly as the [Python2.7 version](https://gitlab.com/kostasdrk/xdriver-open/). However, only the Python3 version will be maintained and developed from now on. Pick what you prefer and please report any bugs you come across.
 
 This tool was implemented to ease and enhance interaction with websites, as well as to provide a number of auxiliary mechanisms and a series of modules focused on security-related tasks. Some of the main features are:
 - **Generic browser configuration** [(example)](https://gitlab.com/kostasdrk/xdriver3-open/-/tree/master/testing/browser_config.py)
@@ -43,6 +45,3 @@ Implemented and tested on Ubuntu 16.04 and 20.04 with python3.8. Should work on 
 * When prompted, download the webdriver binaries you need and place them under `./browsers/config/webdrivers`. If you want to do this at a later time, place them at that location in the install directory (e.g. `/usr/local/lib/python3.8/dist-packages/xdriver`)
 * Make sure the webdrivers' versions are compatible with the corresponding browsers' version
 * Run `./xutils/proxy/mitm/mitmdump` to create the `~/.mitmproxy` dir and add the generated mitmproxy certificate in the browsers' trust stores
-
-**NOTE:**
-The python3 port has not been tested as thoroughly as the [python2.7 version](https://gitlab.com/kostasdrk/xdriver-open/). Pick what you prefer.
