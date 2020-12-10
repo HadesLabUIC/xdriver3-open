@@ -1,9 +1,6 @@
 #!/usr/bin/python
 
-import sys
-sys.path.insert(0, "..")
-
-from XDriver import XDriver
+from xdriver.XDriver import XDriver
 
 if __name__ == "__main__":
 	''' Setup browser before booting.

@@ -1,10 +1,7 @@
 #!/usr/bin/python
 
-import sys
-sys.path.insert(0, "..")
-
-from XDriver import XDriver
-from xutils.Regexes import Regexes
+from xdriver.XDriver import XDriver
+from xdriver.xutils.Regexes import Regexes
 
 from time import sleep
 

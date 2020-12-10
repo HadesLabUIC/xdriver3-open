@@ -4,9 +4,9 @@ import sys
 sys.path.insert(0, "..")
 import os
 
-from xutils.Logger import Logger
-from xutils.URLUtils import URLUtils
-from xutils.Regexes import Regexes
+from xdriver.xutils.Logger import Logger
+from xdriver.xutils.URLUtils import URLUtils
+from xdriver.xutils.Regexes import Regexes
 
 import collections
 from collections import OrderedDict 

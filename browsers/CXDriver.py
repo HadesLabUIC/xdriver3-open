@@ -1,13 +1,10 @@
 #!/usr/bin/python
 
-import sys
-sys.path.insert(0, "..")
-
 from selenium.webdriver import ChromeOptions
 
-from xutils.Logger import Logger
-from xutils.Exceptions import *
-from xutils.proxy.ProxyWrapper import ProxyWrapper
+from xdriver.xutils.Logger import Logger
+from xdriver.xutils.Exceptions import *
+from xdriver.xutils.proxy.ProxyWrapper import ProxyWrapper
 
 
 from uuid import uuid4
@@ -15,7 +12,7 @@ from pyvirtualdisplay import Display
 import os
 import json
 
-from XDriver import XDriver
+from xdriver.XDriver import XDriver
 
 class CXDriver(XDriver):
 	_caller_prefix = "CXDriver"

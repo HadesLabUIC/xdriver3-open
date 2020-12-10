@@ -1,21 +1,18 @@
 #!/usr/bin/python
 
-import sys
-sys.path.insert(0, "..")
-
 from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
 
-from xutils.Logger import Logger
-from xutils.Exceptions import *
-from xutils.proxy.ProxyWrapper import ProxyWrapper
+from xdriver.xutils.Logger import Logger
+from xdriver.xutils.Exceptions import *
+from xdriver.xutils.proxy.ProxyWrapper import ProxyWrapper
 
 from uuid import uuid4
 from pyvirtualdisplay import Display
 import os
 import shutil
 
-from XDriver import XDriver
+from xdriver.XDriver import XDriver
 
 # TODO: Fix page scripts on new documents (see XDriver's `setup_page_scripts`)
 

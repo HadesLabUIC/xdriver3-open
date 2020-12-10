@@ -1,11 +1,8 @@
 #!/usr/bin/python
 
-import sys
-sys.path.insert(0, "..")
-
 import json
 
-from XDriver import XDriver
+from xdriver.XDriver import XDriver
 
 if __name__ == "__main__":
 	XDriver.enable_internal_proxy() # XDriver dedicated proxy, needed to spoof the headers

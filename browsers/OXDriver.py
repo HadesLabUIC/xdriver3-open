@@ -6,7 +6,7 @@ sys.path.insert(0, "..")
 from time import sleep
 import os
 
-from .CXDriver import CXDriver
+from xdriver.browsers.CXDriver import CXDriver
 
 ''' Opera inherits from Chrome. Same in Selenium
 '''

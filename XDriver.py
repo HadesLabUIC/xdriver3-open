@@ -11,14 +11,14 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 
-from xutils.URLUtils import URLUtils
-from xutils.Logger import Logger
-from xutils.Regexes import Regexes
-from xutils.Exceptions import *
-from xutils.proxy.ProxyWrapper import ProxyWrapper
-from security.SecurityAuditor import SecurityAuditor
+from xdriver.xutils.URLUtils import URLUtils
+from xdriver.xutils.Logger import Logger
+from xdriver.xutils.Regexes import Regexes
+from xdriver.xutils.Exceptions import *
+from xdriver.xutils.proxy.ProxyWrapper import ProxyWrapper
+from xdriver.security.SecurityAuditor import SecurityAuditor
 
-from xutils.forms import Form
+from xdriver.xutils.forms import Form
 
 from time import time, sleep
 from pyvirtualdisplay import Display
@@ -214,9 +214,9 @@ class XDriver(Chrome, Firefox):
 			Logger.spit("TOR and internal proxy are both enabled. Not implemented yet; TOR will be disabled.", warning = True, caller_prefix = XDriver._caller_prefix)
 			XDriver.disable_tor()
 
-		from browsers.CXDriver import CXDriver
-		from browsers.FXDriver import FXDriver
-		from browsers.OXDriver import OXDriver
+		from xdriver.browsers.CXDriver import CXDriver
+		from xdriver.browsers.FXDriver import FXDriver
+		from xdriver.browsers.OXDriver import OXDriver
 
 		if XDriver._base_config["browser"]["enabled"] and XDriver._base_config["browser"]["vpn"]:
 			if XDriver._browser_instance_type != OPERA:
@@ -286,9 +286,9 @@ class XDriver(Chrome, Firefox):
 
 		self._browser_type = XDriver._browser_instance_type
 
-		from browsers.CXDriver import CXDriver # Limited scope imports
-		from browsers.FXDriver import FXDriver
-		from browsers.OXDriver import OXDriver
+		from xdriver.browsers.CXDriver import CXDriver # Limited scope imports
+		from xdriver.browsers.FXDriver import FXDriver
+		from xdriver.browsers.OXDriver import OXDriver
 
 		if isinstance(self, CXDriver) or isinstance(self, OXDriver): # Chrome, Opera
 			Chrome.__init__(self, executable_path = kwargs.get("executable_path"), chrome_options = kwargs.get("chrome_options"))
