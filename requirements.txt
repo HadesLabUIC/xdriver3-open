@@ -6,3 +6,4 @@ requests
 googletrans
 selenium
 mime
+beautifulsoup4
