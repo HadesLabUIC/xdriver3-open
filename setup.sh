@@ -166,7 +166,7 @@ function check_mitm {
 		prompt "Do you want to download it?"
 		if [ $? -eq 1 ];
 		then
-			success "Downloading mtimproxy"
+			success "Downloading mitmproxy"
 			download_mitm
 		else
 			fail "Skipping mitmdump download. This is necessary."
@@ -178,12 +178,28 @@ function check_mitm {
 	return 0
 }
 
-function get_xvfb {
-	warn "Downloading xvfb"
-	sudo apt-get install -y xvfb
+function check_xvfb {
+	dpkg -l xvfb  > /dev/null 2>&1
+	if [ $? -eq 0 ];
+	then
+		success "xvfb OK"
+		return 0
+	else
+		warn "xvfb does not seem to be installed"
+		warn "It is required if you want to have virtual display support for your browsers."
+		prompt "Do you want to install it?"
+		if [ $? -eq 1 ];
+		then
+			success "Downloading xvfb"
+			sudo apt-get install -y xvfb
+		else
+			fail "Skipping xvfb download."
+			return 1
+		fi
+	fi
 }
 
 check_browsers
 check_mitm
-get_xvfb
-pip3 install --upgrade .
+check_xvfb
+# pip3 install --upgrade .
