@@ -202,4 +202,4 @@ function check_xvfb {
 check_browsers
 check_mitm
 check_xvfb
-# pip3 install --upgrade .
+pip3 install --upgrade .
