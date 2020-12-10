@@ -15,7 +15,7 @@ setup(
   package_dir = {
 	'xdriver' : '.',
   },
-  package_data = {'' : ["*.js", "*.json", "*.sh", "chromedriver", "geckodriver", "operadriver"]},
+  package_data = {'' : ["*.js", "*.json", "*.sh", "chromedriver", "geckodriver", "operadriver", "mitmdump"]},
   version = '0.1', # version number
   license= None, # License e.g. 'MIT', "GPL2.0"
   description = '',   # Package descriptin
