@@ -1,9 +1,0 @@
-tldextract
-Faker
-PyVirtualDisplay
-psutil
-requests
-googletrans
-selenium
-mime
-beautifulsoup4
