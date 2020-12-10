@@ -5,6 +5,4 @@ psutil
 requests
 googletrans
 selenium
-beautifulsoup4
 mime
-textx
