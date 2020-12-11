@@ -1,5 +1,5 @@
 #!/bin/bash
 
-# Cleanup script for dirt browser profiles, proxy intercomm files and evasion payload files
+# Cleanup script for dirty browser profiles and proxy intercomm files
 
 rm -r /tmp/xdriver*
