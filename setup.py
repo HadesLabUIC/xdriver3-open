@@ -4,12 +4,11 @@ setup(
   name = 'xdriver', # package name folder
   packages = ['xdriver',
 			  'xdriver.browsers', 'xdriver.browsers.config',
-			  'xdriver.browsers.config.chrome_profiles', 'xdriver.browsers.config.opera_profiles', 'xdriver.browsers.config.firefox_profiles', 'xdriver.browsers.config.firefox_profiles.fxdefault',
 			  'xdriver.browsers.config.webdrivers', 'xdriver.browsers.config.extensions',
 			  'xdriver.js',
 			  'xdriver.security',
 			  'xdriver.xutils', 'xdriver.xutils.forms', 
-			  'xdriver.xutils.proxy', 'xdriver.xutils.proxy.intercomm', 'xdriver.xutils.proxy.mitm',
+			  'xdriver.xutils.proxy', 'xdriver.xutils.proxy.mitm',
 			  'xdriver.testing'],   # package name
   # packages = find_packages(include=["xdriver", "xdriver.*"]),   # package name
   package_dir = {

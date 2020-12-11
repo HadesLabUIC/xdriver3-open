@@ -42,6 +42,7 @@ class XDriver(Chrome, Firefox):
 	_forbidden_paths = ["/", "/home", "~/Desktop"] # Poor method, but if you do it you deserve it
 
 	_abs_path = os.path.dirname(os.path.abspath(__file__))
+	_abs_profiles_path = "/tmp"
 
 	_compatible_browsers = [
 		CHROME,

@@ -19,8 +19,7 @@ class CXDriver(XDriver):
 	_abs_path = os.path.dirname(os.path.abspath(__file__))
 	_exec_path = os.path.join(_abs_path, "config/webdrivers/chromedriver")
 
-	_profiles_path = os.path.join(_abs_path, "config/chrome_profiles/")
-	_abs_profiles_path = os.path.join(_abs_path, _profiles_path)
+	_abs_profiles_path = "/tmp"
 
 	_arg_mappings = {
 		"no_ssl_errors" : ["--ignore-certificate-errors"],
@@ -48,7 +47,7 @@ class CXDriver(XDriver):
 		# Use readymade profile or generate a new one
 		self._profile = CXDriver._base_config["browser"].get("profile")
 		if not self._profile:
-			self._profile = os.path.join(self._abs_profiles_path, str(uuid4()))
+			self._profile = os.path.join(self._abs_profiles_path, "xdriver-%s" % str(uuid4()))
 			CXDriver._base_config["browser"]["profile"] = self._profile # Will be used if browser is rebooted
 
 		Logger.spit("Setting custom profile to: %s" % self._profile, caller_prefix = CXDriver._caller_prefix)

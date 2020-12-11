@@ -21,10 +21,7 @@ class FXDriver(XDriver):
 	_abs_path = os.path.dirname(os.path.abspath(__file__))
 	_exec_path = os.path.join(_abs_path, "config/webdrivers/geckodriver")
 
-	_profiles_path = os.path.join(_abs_path, "config/firefox_profiles/")
-	_abs_profiles_path = os.path.join(_abs_path, _profiles_path)
-
-	_default_fxprofile_userjs = os.path.join(_abs_profiles_path, "fxdefault/user.js")
+	_abs_profiles_path = "/tmp"
 
 	_arg_mappings = {
 		"disable_notifications" : ["dom.push.enabled"],
@@ -47,13 +44,13 @@ class FXDriver(XDriver):
 		# Use readymade profile or generate a new one
 		self._profile = FXDriver._base_config["browser"].get("profile")
 		if not self._profile:
-			self._profile = os.path.join(FXDriver._abs_profiles_path, str(uuid4()))
+			self._profile = os.path.join(FXDriver._abs_profiles_path, "xdriver-%s" % str(uuid4()))
 			FXDriver._base_config["browser"]["profile"] = self._profile # Will be used if browser is rebooted
 
 		Logger.spit("Setting custom profile to: %s" % self._profile, caller_prefix = FXDriver._caller_prefix)
 		if not os.path.exists(self._profile):
 			os.mkdir(self._profile) # Firefox needs to have the profile dir already created
-			shutil.copy(FXDriver._default_fxprofile_userjs, self._profile)
+			# shutil.copy(FXDriver._default_fxprofile_userjs, self._profile)
 		# firefox_profile = FirefoxProfile(self._profile) # This should be uncommented when we fix the profile loading w/ Firefox
 		firefox_profile = FirefoxProfile()
 		firefox_profile.set_preference("security.enterprise_roots.enabled", True) # Trust system-wide trusted CAs -- Only works in Windows & MacOS

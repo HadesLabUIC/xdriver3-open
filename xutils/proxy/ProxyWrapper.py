@@ -23,7 +23,7 @@ class ProxyWrapper():
 
 	_port_range = list(range(9000, 60000))
 
-	_proxy_intercomm_dir = "intercomm"
+	_proxy_intercomm_dir = "/tmp"
 	_proxy_intercomm_file = None
 	_proxy_port = None # Will be set when bootstrapped
 
@@ -65,7 +65,7 @@ class ProxyWrapper():
 		raise Exception("Not available ports in range [%s,%s)" % (ProxyWrapper._port_range[0], ProxyWrapper._port_range[-1]))
 
 	def __init__(self, port = None, strip_media = False, mitm_script = None, tor = {"enabled" : False}, custom_proxy = {"enabled" : False}):
-		self._proxy_intercomm_file = os.path.join(ProxyWrapper._abs_path, ProxyWrapper._proxy_intercomm_dir, str(uuid4())) # Unique ID used for inter-process comm between ProxyWrapper and the mitmproxy subprocess
+		self._proxy_intercomm_file = os.path.join(ProxyWrapper._abs_path, ProxyWrapper._proxy_intercomm_dir, "xdriver_proxy-%s" % str(uuid4())) # Unique ID used for inter-process comm between ProxyWrapper and the mitmproxy subprocess
 
 		self._proxy_port, sock = (port, None) if port else ProxyWrapper._get_free_port()
 		Logger.spit("Reserved port %s" % self._proxy_port, caller_prefix = ProxyWrapper._caller_prefix)
