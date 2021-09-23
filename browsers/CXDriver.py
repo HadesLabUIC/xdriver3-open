@@ -37,6 +37,7 @@ class CXDriver(XDriver):
 		## Experimental ## -- Solves "session deleted because of page crash" errors
 		_chromeOpts.add_argument("--no-sandbox")
 		_chromeOpts.add_argument("--disable-dev-shm-usage")
+		_chromeOpts.add_argument("--enable-logging=stderr --v=1")
 		#################
 		if CXDriver._base_config["browser"]["enabled"]:
 			for option in CXDriver._base_config["browser"]:
@@ -84,3 +85,8 @@ class CXDriver(XDriver):
 		response = self.command_executor._request('POST', url, body)
 	def add_script(self, script):
 		self.send("Page.addScriptToEvaluateOnNewDocument", {"source": script})
+
+	def _switch_to_window(self, window_handle):
+		super(CXDriver, self)._switch_to_window(window_handle)
+		self.add_script(CXDriver._base_config["xdriver"]["scripts"]) # Page.addScriptToEvaluateOnNewDocument does *not* run on new windows -- Workaround to fix this
+		self.refresh()
