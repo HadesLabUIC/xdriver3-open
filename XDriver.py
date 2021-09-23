@@ -105,13 +105,14 @@ class XDriver(Chrome, Firefox):
 		}
 	}
 
-	_original_config = deepcopy(_base_config) # Maintain a stable copy of the default, base config to use after setting up individual instances
 	_all_children_proc = set()
 	_subprocesses = set(["mitmdump", "Xvfb"]) # XDriver's subprocesses (depending on configuration). Browser process will be handled by undelrying Selenium code
 	
 	_scripts_file = os.path.join(_abs_path, "js/scripts.js") # Main JS lib needed by XDriver
 	with open(_scripts_file, "r") as fp:
 		_base_config["xdriver"]["scripts"] += fp.read()
+	_original_config = deepcopy(_base_config) # Maintain a stable copy of the default, base config to use after setting up individual instances
+
 
 	@classmethod
 	def get_config(cls):
